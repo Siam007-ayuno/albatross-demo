@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albatross London — Wholesale Fashion | London</title>
+<meta name="description" content="Albatross London — a London-based wholesale clothing and footwear company. Concept demo by ObsidianHQ. Sample products shown for illustration only.">
+<style>
+  :root{
+    --ink:#0e0d0b; --ink2:#171512; --paper:#f7f3ec; --paper2:#fffdf8;
+    --gold:#b9975b; --gold2:#d4b978; --gold-soft:#e8dcc0; --muted:#6f6a61;
+    --line:#ddd3c0; --dark-line:#2b2822; --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:Arial,Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img,svg{max-width:100%;display:block}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .serif{font-family:var(--serif)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+  p{margin:0 0 14px}
+  .sample-note{display:inline-block;background:#fff3cd;border:1px solid #d9b96a;color:#6b5316;font-size:12px;letter-spacing:.04em;padding:7px 10px;border-radius:999px;margin-bottom:16px}
+  .btn{display:inline-block;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:14px 22px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#111}
+  .btn:hover{opacity:.88}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:rgba(247,243,236,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+  .brand{font-family:var(--serif);font-size:24px;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+  .brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.42em;color:var(--gold);margin-top:2px}
+  nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+  nav a{text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#44403a}
+  nav a:hover{color:var(--gold)}
+  .nav-cta{border:1px solid var(--ink);padding:9px 14px;text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+
+  /* Hero — asymmetric editorial */
+  .hero{background:var(--ink);color:#f6f0e3;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;min-height:640px}
+  .hero-copy{padding:78px 42px 64px 28px;display:flex;flex-direction:column;justify-content:center}
+  .hero-copy .eyebrow{color:var(--gold2)}
+  .hero h1{font-size:clamp(52px,7.2vw,104px);letter-spacing:.02em;margin:18px 0 8px}
+  .hero h1 em{color:var(--gold2);font-style:italic}
+  .hero .rule{width:72px;height:2px;background:var(--gold);margin:22px 0}
+  .hero p.lede{font-family:var(--serif);font-size:21px;line-height:1.45;color:#ddd3bd;max-width:560px}
+  .hero p.small{color:#a99f8a;font-size:13px;max-width:520px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .hero-actions .btn.ghost{border-color:#d8cba8;color:#f6f0e3}
+  .hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:38px;padding-top:22px;border-top:1px solid var(--dark-line);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9ad93}
+  .hero-meta b{display:block;color:#fff;font-family:var(--serif);font-size:22px;letter-spacing:0;text-transform:none;margin-bottom:2px}
+  .hero-art{position:relative;background:linear-gradient(155deg,#2a241a 0%,#171310 48%,#6b5426 100%);min-height:420px}
+  .hero-art::after{content:"";position:absolute;inset:22px;border:1px solid rgba(212,185,120,.55)}
+  .hero-art .panel{position:absolute;inset:0;display:flex;align-items:flex-end;padding:46px}
+  .hero-art .caption{font-family:var(--serif);font-size:28px;line-height:1.15;max-width:340px}
+  .hero-art .caption span{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);margin-top:14px}
+  .hero-art .monogram{position:absolute;top:38px;right:42px;font-family:var(--serif);font-size:120px;line-height:1;color:rgba(212,185,120,.22)}
+
+  /* Profile strip */
+  .strip{background:var(--gold);color:#171207}
+  .strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#a8843f}
+  .strip-cell{background:var(--gold);padding:24px 22px}
+  .strip-cell b{font-family:var(--serif);font-size:22px;display:block;line-height:1.2}
+  .strip-cell span{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+  section{padding:84px 0}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:36px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(36px,4.4vw,58px);max-width:640px}
+  .section-head p{max-width:420px;color:var(--muted);margin:0}
+  .num{font-family:var(--serif);color:var(--gold);font-size:14px;letter-spacing:.2em}
+
+  /* Categories — six distinct editorial treatments */
+  .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .cat{position:relative;min-height:360px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;overflow:hidden;border:1px solid var(--line)}
+  .cat h3{font-size:30px;line-height:1.05}
+  .cat p{font-size:13px;color:var(--muted);max-width:220px;margin:10px 0 0}
+  .cat .tag{font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+  .cat .go{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-bottom:1px solid currentColor;align-self:flex-start}
+  .cat-1{grid-column:span 3;background:#111;color:#f7f1e4;background-image:linear-gradient(135deg,#111 55%,#4a3a18 100%)}
+  .cat-1 p{color:#c8bda6}.cat-1 h3{font-size:44px}
+  .cat-2{grid-column:span 3;background:#e8dcc0}
+  .cat-3{grid-column:span 2;background:#fffdf8}
+  .cat-4{grid-column:span 2;background:var(--ink);color:#f7f1e4}
+  .cat-4 p{color:#c8bda6}
+  .cat-5{grid-column:span 2;background:linear-gradient(180deg,#d8c9a6,#b9975b);color:#171207}
+  .cat-5 p{color:#4d3f22}
+  .cat-6{grid-column:span 6;min-height:210px;flex-direction:row;align-items:center;gap:30px;background:#fffdf8}
+  .cat-6 h3{font-size:40px}
+  .cat-6 p{max-width:520px}
+  .cat .swatch{width:72px;height:72px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background:conic-gradient(from 20deg,#b9975b,#f7f3ec,#171512,#d4b978,#b9975b);flex:none}
+
+  /* Products */
+  .products{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .product{border:1px solid var(--line);background:#fff}
+  .ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;position:relative}
+  .ph span{font-family:var(--serif);font-size:22px;line-height:1.2}
+  .ph small{position:absolute;top:12px;left:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;background:rgba(255,255,255,.85);padding:5px 8px;border:1px solid var(--line)}
+  .ph-1{background:linear-gradient(160deg,#e9e2d2,#cbb98d)} .ph-2{background:linear-gradient(160deg,#20201e,#6d5a2e);color:#f2ead6}
+  .ph-3{background:linear-gradient(160deg,#f3ede0,#d8c9a6)} .ph-4{background:linear-gradient(160deg,#2d2a26,#8a7a55);color:#f2ead6}
+  .ph-5{background:linear-gradient(160deg,#ddd6c6,#a89a7c)} .ph-6{background:linear-gradient(160deg,#171512,#3d2f16);color:#f2ead6}
+  .ph-7{background:linear-gradient(160deg,#efe8d6,#c2a468)} .ph-8{background:linear-gradient(160deg,#d9d2c2,#8f8163)}
+  .ph-9{background:linear-gradient(160deg,#f7f3ec,#d4b978)} .ph-10{background:linear-gradient(160deg,#25211c,#7a683c);color:#f2ead6}
+  .product-body{padding:16px 16px 18px}
+  .product-body h3{font-size:20px}
+  .product-body .cat-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .product-body p{font-size:13px;color:var(--muted);margin:8px 0 12px}
+  .price{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .product-note{margin-top:18px;font-size:13px;color:var(--muted);max-width:760px}
+
+  /* About / licensed */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .about-grid h2{font-size:clamp(36px,4vw,54px);margin-bottom:18px}
+  .about-grid p{color:#4c473e}
+  .fact{border-top:1px solid var(--line);padding:16px 0;display:flex;justify-content:space-between;gap:20px}
+  .fact b{font-family:var(--serif);font-size:20px}
+  .fact span{color:var(--muted);font-size:13px;text-align:right}
+  .licensed{background:var(--ink);color:#f6f0e3}
+  .licensed h2{font-size:clamp(36px,4vw,54px)}
+  .licensed p{color:#c9bfa8}
+  .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  .badge{border:1px solid #3a342a;padding:26px 20px;text-align:center;background:#171512}
+  .badge .seal{width:64px;height:64px;border:2px solid var(--gold2);border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;color:var(--gold2)}
+  .badge b{font-family:var(--serif);font-size:18px;display:block}
+  .badge span{font-size:12px;color:#a99f8a;display:block;margin-top:6px}
+  .badge .ph-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin-top:12px;display:block}
+
+  /* Owner / mission */
+  .owner-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+  .owner-card{background:var(--ink);color:#f6f0e3;padding:36px}
+  .owner-card h3{font-size:34px;margin-bottom:12px}
+  .owner-card p{color:#c9bfa8}
+  .owner-placeholder{border:1px dashed var(--gold2);padding:20px;margin-top:20px;font-size:14px}
+  .mv{border-top:1px solid var(--line);padding:24px 0}
+  .mv:first-of-type{border-top:0;padding-top:0}
+  .mv h3{font-size:28px;margin-bottom:8px}
+  .mv p{color:var(--muted)}
+
+  /* Contact */
+  .contact{background:var(--paper2);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  .contact h2{font-size:clamp(36px,4vw,54px);margin-bottom:16px}
+  address{font-style:normal;font-family:var(--serif);font-size:22px;line-height:1.45;margin:18px 0}
+  .map{height:240px;border:1px solid var(--line);background:repeating-linear-gradient(45deg,#ece5d3 0 14px,#e2d8bd 14px 28px);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;margin:22px 0}
+  .map b{font-family:var(--serif);font-size:20px;display:block}
+  form label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin:14px 0 6px}
+  form input,form select,form textarea{width:100%;padding:13px 14px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px}
+  form textarea{min-height:120px;resize:vertical}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  /* Trade / shop */
+  .trade-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .trade h2{font-size:clamp(36px,4vw,54px);margin-bottom:16px}
+  .steps{counter-reset:step}
+  .step{display:flex;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+  .step b{font-family:var(--serif);font-size:28px;color:var(--gold);flex:none;width:44px}
+  .step h3{font-size:20px}
+  .step p{color:var(--muted);font-size:14px;margin:6px 0 0}
+  .trade-card{background:#fff;border:1px solid var(--line);padding:30px}
+  .trade-card h3{font-size:28px;margin-bottom:12px}
+  .trade-card ul{margin:0 0 20px;padding-left:20px;color:#4c473e}
+
+  /* Admin mock */
+  .admin{background:var(--ink);color:#e9e2d2}
+  .admin h2{color:#f6f0e3;font-size:clamp(34px,4vw,50px)}
+  .admin p{color:#c9bfa8}
+  .admin-shell{background:#fff;color:var(--ink);border:1px solid #3a342a;margin-top:30px;overflow:hidden}
+  .admin-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;background:#f0ead9;border-bottom:1px solid var(--line)}
+  .admin-bar b{font-family:var(--serif);font-size:20px}
+  .admin-bar span{font-size:12px;color:var(--muted)}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+  th,td{padding:13px 16px;border-bottom:1px solid #eee6d2;text-align:left;white-space:nowrap}
+  th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#eef0e6;border:1px solid #d6dcc8}
+  .pill.gold{background:#fff3cd;border-color:#d9b96a}
+  .mini{border:1px solid var(--ink);background:#fff;padding:7px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;cursor:pointer;margin-right:6px}
+  .mini.dark{background:var(--ink);color:#fff}
+  .admin-foot{padding:14px 20px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+
+  footer{background:#0b0a08;color:#b9ad93;padding:56px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+  footer h3{color:#f6f0e3;font-size:28px}
+  footer a{color:#d8cba8;text-decoration:none}
+  footer ul{list-style:none;margin:14px 0 0;padding:0}
+  footer li{margin:8px 0;font-size:14px}
+  .foot-bottom{border-top:1px solid #2b2822;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px}
+  .concept{color:var(--gold2)}
+
+  @media (max-width:900px){
+    .hero-grid,.about-grid,.owner-grid,.contact-grid,.trade-grid{grid-template-columns:1fr}
+    .hero-copy{padding:56px 28px 48px}
+    .hero-art{min-height:360px}
+    .strip-grid{grid-template-columns:1fr 1fr}
+    .cats{grid-template-columns:1fr 1fr}
+    .cat-1,.cat-2,.cat-3,.cat-4,.cat-5,.cat-6{grid-column:span 1}
+    .cat-6{flex-direction:column;align-items:flex-start}
+    .product-grid{grid-template-columns:1fr 1fr}
+    .badges{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr}
+    section{padding:60px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 18px}
+    nav{display:none}
+    .hero h1{font-size:54px}
+    .product-grid,.cats,.badges,.strip-grid,.form-row{grid-template-columns:1fr}
+    .cat{min-height:280px}
+    .hero-meta{gap:18px}
+    .hero-actions .btn{width:100%;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">ALBATROSS LONDON<small>WHOLESALE &nbsp;·&nbsp; LONDON</small></a>
+    <nav aria-label="Main navigation">
+      <a href="#collection">Collection</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+      <a href="#trade">Trade</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#trade">Request trade access</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. HERO -->
+  <section class="hero" style="padding:0">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Wholesale clothing &amp; footwear — London</span>
+        <h1>ALBATROSS<br><em>LONDON</em></h1>
+        <div class="rule" aria-hidden="true"></div>
+        <p class="lede">Considered fashion, supplied at trade scale. A London wholesale house for retailers who want clean lines, honest quality and collections that sell through.</p>
+        <p class="small">This page is a concept demo. Product names and images shown here are samples for illustration only — the real range is confirmed on trade enquiry.</p>
+        <div class="hero-actions">
+          <a class="btn gold" href="#collection">View the collection</a>
+          <a class="btn ghost" href="#contact">Trade enquiries</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>London</b>Based in the UK</div>
+          <div><b>Wholesale</b>Trade only</div>
+          <div><b>2025</b>Incorporated</div>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Editorial fashion panel — gradient placeholder for photography">
+        <div class="monogram" aria-hidden="true">A</div>
+        <div class="panel">
+          <div class="caption">The new season, edited down to what moves.<span>Editorial panel — photography placeholder</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BRAND PROFILE STRIP -->
+  <div class="strip" aria-label="Brand profile">
+    <div class="strip-grid">
+      <div class="strip-cell"><b>Wholesale</b><span>Clothing &amp; footwear</span></div>
+      <div class="strip-cell"><b>London-based</b><span>93 Grangewood Street, E6</span></div>
+      <div class="strip-cell"><b>Since 2025</b><span>Incorporated 10 April 2025</span></div>
+      <div class="strip-cell"><b>Trade only</b><span>For retailers &amp; resellers</span></div>
+    </div>
+  </div>
+
+  <!-- 3. CATEGORIES -->
+  <section id="categories">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="num">01 — CATEGORIES</span><h2>Six departments.<br>One edited eye.</h2></div>
+        <p>From everyday essentials to statement pieces — each department is curated for retail, not piled up for volume.</p>
+      </div>
+      <div class="cats">
+        <a class="cat cat-1" href="#collection"><div><span class="tag">01 · Core</span><h3>Men</h3><p>Tailored staples, smart-casual and everyday layers — built to repeat.</p></div><span class="go">Explore Men →</span></a>
+        <a class="cat cat-2" href="#collection"><div><span class="tag">02 · Core</span><h3>Women</h3><p>Clean silhouettes and considered colour, season after season.</p></div><span class="go">Explore Women →</span></a>
+        <a class="cat cat-3" href="#collection"><div><span class="tag">03 · Young</span><h3>Child</h3><p>Play-ready, wash-friendly styles for younger customers.</p></div><span class="go">Explore Child →</span></a>
+        <a class="cat cat-4" href="#collection"><div><span class="tag">04 · Essentials</span><h3>Innerwear</h3><p>Comfort-first basics, in the sizes and packs retailers actually need.</p></div><span class="go">Explore Innerwear →</span></a>
+        <a class="cat cat-5" href="#collection"><div><span class="tag">05 · Footwear</span><h3>Shoes</h3><p>Everyday, smart and seasonal footwear across the range.</p></div><span class="go">Explore Shoes →</span></a>
+        <div class="cat cat-6"><div class="swatch" aria-hidden="true"></div><div><span class="tag">06 · Accessories</span><h3>Bags</h3><p>Carry it well. Practical, structured bags that finish an outfit — and a rail.</p></div><a class="go" href="#collection">Explore Bags →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRODUCT OVERVIEW + LIST -->
+  <section class="products" id="collection">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="num">02 — THE COLLECTION</span><h2>Product overview</h2></div>
+        <p>An edited sample of the kinds of lines a trade range can include. Confirm the live range, sizes and availability on enquiry.</p>
+      </div>
+      <span class="sample-note">SAMPLE products — for illustration only</span>
+      <div class="product-grid">
+        <article class="product"><div class="ph ph-1"><small>Men</small><span>Tailored<br>Overcoat</span></div><div class="product-body"><span class="cat-label">Men</span><h3>Sample Tailored Overcoat</h3><p>Sample style — longline, clean lapel, everyday weight.</p><span class="price">Price on enquiry</span></div></article>
+        <article class="product"><div class="ph ph-2"><small>Men</small><span>Oxford<br>Shirt</span></div><div class="product-body"><span class="cat-label">Men</span><h3>Sample Oxford Shirt</h3><p>Sample style — classic collar, retail-ready fit.</p><span class="price">Price on enquiry</span></div></article>
+        <article class="product"><div class="ph ph-3"><small>Women</small><span>Wrap<br>Dress</span></div><div class="product-body"><span class="cat-label">Women</span><h3>Sample Wrap Dress</h3><p>Sample style — fluid drape, season-neutral colour.</p><span class="price">Price on enquiry</span></div></article>
+        <article class="product"><div class="ph ph-4"><small>Women</small><span>Pleated<br>Skirt</span></div><div class="product-body"><span class="cat-label">Women</span><h3>Sample Pleated Skirt</h3><p>Sample style — midi length, easy to style and restock.</p><span class="price">Price on enquiry</span></div></article>
+        <article class="product"><div class="ph ph-5"><small>Child</small><span>Everyday<br>Hoodie</span></div><div class="product-body"><span class="cat-label">Child</span><h3>Sample Children’s Hoodie</h3><p>Sample style — soft, durable, made for everyday wear.</p><span class="price">Price on enquiry</span></div></article>
+        <article class="product"><div class="ph ph-6"><small>Child</small><span>Denim<br>Set</span></div><div class="product-body"><span class="cat-label">Child</span><h3>Sample Children’s Denim Set</h3><p>Sample style — two-piece set, practical and playful.</p><span class="price">Price on enquiry</span></div></article>
+        <article class="product"><div class="ph ph-7"><small>Innerwear</small><span>Essential<br>Pack</span></div><div class="product-body"><span class="cat-label">Innerwear</span><h3>Sample Innerwear Pack</h3><p>Sample style — everyday essentials, multi-pack.</p><span class="price">Price on enquiry</span></div></article>
+        <article class="product"><div class="ph ph-8"><small>Shoes</small><span>Leather<br>Trainer</span></div><div class="product-body"><span class="cat-label">Shoes</span><h3>Sample Leather Trainer</h3><p>Sample style — clean profile, everyday comfort.</p><span class="price">Price on enquiry</span></div></article>
+        <article class="product"><div class="ph ph-9"><small>Shoes</small><span>Ankle<br>Boot</span></div><div class="product-body"><span class="cat-label">Shoes</span><h3>Sample Ankle Boot</h3><p>Sample style — seasonal staple, smart-casual.</p><span class="price">Price on enquiry</span></div></article>
+        <article class="product"><div class="ph ph-10"><small>Bags</small><span>Structured<br>Tote</span></div><div class="product-body"><span class="cat-label">Bags</span><h3>Sample Structured Tote</h3><p>Sample style — structured carry, everyday use.</p><span class="price">Price on enquiry</span></div></article>
+      </div>
+      <p class="product-note">All products above are samples for illustration only. No prices, ratings or reviews are shown — trade pricing is quoted on enquiry, by quantity and range.</p>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <span class="num">03 — ABOUT</span>
+        <h2>A wholesale house with a retail eye.</h2>
+        <p>Albatross London is a UK wholesale clothing and footwear company based in London. The focus is simple: well-made, wearable fashion that retailers can buy with confidence and sell through without fuss.</p>
+        <p>Collections are edited rather than overloaded — core lines that repeat, seasonal pieces that refresh the rail, and essentials that keep customers coming back.</p>
+      </div>
+      <div>
+        <div class="fact"><b>Albatross London (PVT) Limited</b><span>Company name</span></div>
+        <div class="fact"><b>Wholesale clothing &amp; footwear</b><span>SIC 46420</span></div>
+        <div class="fact"><b>Incorporated 10 April 2025</b><span>United Kingdom</span></div>
+        <div class="fact"><b>London, E6 1HB</b><span>93 Grangewood Street</span></div>
+        <p style="margin-top:18px;font-size:13px;color:var(--muted)">Only the company details above are stated as fact. All other copy on this page is generic demo wording, to be replaced with the company’s own story.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LICENSED SHOWCASE -->
+  <section class="licensed">
+    <div class="wrap">
+      <span class="num">04 — LICENSED &amp; CERTIFIED</span>
+      <h2 style="margin-top:12px">Licensed &amp; Certified</h2>
+      <p style="max-width:640px">Trust marks belong here — once the real licences and certificates are supplied, they replace these placeholders.</p>
+      <div class="badges">
+        <div class="badge"><div class="seal">✓</div><b>Trade Licence</b><span>Company registration &amp; trading details</span><span class="ph-label">Placeholder — to be replaced</span></div>
+        <div class="badge"><div class="seal">✓</div><b>Quality Standard</b><span>Product quality &amp; compliance</span><span class="ph-label">Placeholder — to be replaced</span></div>
+        <div class="badge"><div class="seal">✓</div><b>Ethical Sourcing</b><span>Supplier &amp; sourcing standards</span><span class="ph-label">Placeholder — to be replaced</span></div>
+        <div class="badge"><div class="seal">✓</div><b>Wholesale Verified</b><span>Trade account verification</span><span class="ph-label">Placeholder — to be replaced</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OWNER + MISSION & VISION -->
+  <section>
+    <div class="wrap owner-grid">
+      <div class="owner-card">
+        <span class="eyebrow">05 — THE OWNER</span>
+        <h3 style="margin-top:12px">Led by the people behind the range.</h3>
+        <p>Every wholesale house is, in the end, a relationship — between the team choosing the range and the retailers trusting it on their rails.</p>
+        <div class="owner-placeholder"><strong>Owner details to be added.</strong><br>No owner name is shown here. Add the owner’s name, role and short biography once confirmed.</div>
+      </div>
+      <div>
+        <div class="mv"><span class="num">MISSION</span><h3>Good fashion, fairly traded, reliably supplied.</h3><p>To give retailers a dependable wholesale partner: clear ranges, honest quality, fair trade terms and stock they can plan around — season after season.</p></div>
+        <div class="mv"><span class="num">VISION</span><h3>A London name retailers reach for first.</h3><p>To build a wholesale fashion house known for taste and trust — where the edit is sharp, the service is straightforward, and the relationship lasts longer than a single order.</p></div>
+        <div class="mv"><span class="num">HOW WE WORK</span><h3>Edited, not overloaded.</h3><p>Generic wholesale wording for the demo: fewer, better lines; clear sizing and packs; and trade support that answers quickly. Replace with the company’s own working principles.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="num">06 — CONTACT</span>
+        <h2 style="margin-top:12px">Visit, call<br>or enquire.</h2>
+        <p>Trade enquiries are welcome from retailers and resellers. Use the form, or visit the London address below.</p>
+        <address>Albatross London (PVT) Limited<br>93 Grangewood Street<br>London E6 1HB<br>United Kingdom</address>
+        <div class="map" role="img" aria-label="Map placeholder for 93 Grangewood Street, London E6 1HB"><div><b>Map placeholder</b><span style="font-size:13px;color:var(--muted)">93 Grangewood Street, London E6 1HB<br>Live map to be embedded here.</span></div></div>
+        <p style="font-size:13px;color:var(--muted)">No phone number or email address is shown — none was supplied for this demo. Add the company’s real contact details before launch.</p>
+      </div>
+      <div>
+        <form action="mailto:trade@example.com" method="post" enctype="text/plain" onsubmit="alert('Demo form — this does not send. Replace the mailto address with the real trade email before launch.'); return false;">
+          <h3 class="serif" style="font-size:28px">Trade enquiry</h3>
+          <p style="font-size:13px;color:var(--muted)">Demo form — non-functional. Replace the destination address before launch.</p>
+          <div class="form-row">
+            <div><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Full name" required></div>
+            <div><label for="business">Business name</label><input id="business" name="business" type="text" placeholder="Your shop / company" required></div>
+          </div>
+          <label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@yourbusiness.co.uk" required>
+          <label for="interest">I’m interested in</label>
+          <select id="interest" name="interest"><option>Men</option><option>Women</option><option>Child</option><option>Innerwear</option><option>Shoes</option><option>Bags</option><option>Full range</option></select>
+          <label for="message">Message</label><textarea id="message" name="message" placeholder="Tell us about your shop, quantities and timing…"></textarea>
+          <p style="margin-top:18px"><button class="btn" type="submit">Send trade enquiry</button></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SHOP / TRADE OPTION -->
+  <section id="trade">
+    <div class="wrap trade-grid">
+      <div>
+        <span class="num">07 — TRADE ORDERING</span>
+        <h2 style="margin-top:12px">How wholesale ordering works.</h2>
+        <p>There is no public checkout here — Albatross London trades wholesale. Retailers request access, agree the range and quantities, and order on trade terms.</p>
+        <div class="steps">
+          <div class="step"><b>01</b><div><h3>Request trade access</h3><p>Introduce your business and the ranges you need. Trade accounts are confirmed before pricing is shared.</p></div></div>
+          <div class="step"><b>02</b><div><h3>Agree the range &amp; quantities</h3><p>Choose lines, sizes and packs. Minimum order quantities and bulk terms are confirmed on enquiry — no fixed figures are stated here.</p></div></div>
+          <div class="step"><b>03</b><div><h3>Order &amp; restock</h3><p>Place bulk orders on agreed trade terms, with restock and seasonal updates as the range evolves.</p></div></div>
+        </div>
+      </div>
+      <div class="trade-card">
+        <span class="eyebrow">Trade, not retail</span>
+        <h3 style="margin-top:10px">Built for bulk.</h3>
+        <ul>
+          <li>Wholesale pricing — quoted on enquiry</li>
+          <li>Minimum order quantities — confirmed per range</li>
+          <li>Size runs &amp; multi-packs — agreed per order</li>
+          <li>Seasonal &amp; core lines — restock available</li>
+          <li>No public checkout — trade accounts only</li>
+        </ul>
+        <a class="btn" href="#contact">Request trade access</a>
+        <p style="margin:14px 0 0;font-size:12px;color:var(--muted)">Demo wording only. Real minimums, lead times and payment terms to be confirmed by the company.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. ADMIN PANEL MOCK -->
+  <section class="admin">
+    <div class="wrap">
+      <span class="num" style="color:var(--gold2)">08 — ADMIN PREVIEW — DEMO</span>
+      <h2 style="margin-top:12px">The backend, at a glance.</h2>
+      <p style="max-width:640px">A preview of the admin panel that would sit behind this site — manage products, upload images and update stock and pricing from one screen.</p>
+      <div class="admin-shell">
+        <div class="admin-bar"><div><b>Albatross London — Admin</b><br><span>Demo dashboard · sample data only</span></div><span>Admin preview — demo · not connected to a live store</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>Category</th><th>Status</th><th>Price</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>Sample Tailored Overcoat</td><td>Men</td><td><span class="pill gold">Live — sample</span></td><td>Price on enquiry</td><td><button class="mini" type="button">Edit</button><button class="mini" type="button">Upload</button><button class="mini dark" type="button">Update</button></td></tr>
+              <tr><td>Sample Wrap Dress</td><td>Women</td><td><span class="pill gold">Live — sample</span></td><td>Price on enquiry</td><td><button class="mini" type="button">Edit</button><button class="mini" type="button">Upload</button><button class="mini dark" type="button">Update</button></td></tr>
+              <tr><td>Sample Children’s Hoodie</td><td>Child</td><td><span class="pill">Draft — sample</span></td><td>Price on enquiry</td><td><button class="mini" type="button">Edit</button><button class="mini" type="button">Upload</button><button class="mini dark" type="button">Update</button></td></tr>
+              <tr><td>Sample Leather Trainer</td><td>Shoes</td><td><span class="pill gold">Live — sample</span></td><td>Price on enquiry</td><td><button class="mini" type="button">Edit</button><button class="mini" type="button">Upload</button><button class="mini dark" type="button">Update</button></td></tr>
+              <tr><td>Sample Structured Tote</td><td>Bags</td><td><span class="pill">Draft — sample</span></td><td>Price on enquiry</td><td><button class="mini" type="button">Edit</button><button class="mini" type="button">Upload</button><button class="mini dark" type="button">Update</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="admin-foot">Demo only — buttons are visual placeholders. In the live build, Edit / Upload / Update would connect to the real product backend.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 11. FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>ALBATROSS LONDON</h3>
+        <p style="margin-top:12px;max-width:380px">Wholesale clothing &amp; footwear, London. An edited trade range for retailers — Men, Women, Child, Innerwear, Shoes &amp; Bags.</p>
+        <p style="font-size:13px">93 Grangewood Street, London E6 1HB, United Kingdom</p>
+      </div>
+      <div>
+        <span class="eyebrow">Explore</span>
+        <ul><li><a href="#collection">Collection</a></li><li><a href="#categories">Categories</a></li><li><a href="#about">About</a></li><li><a href="#trade">Trade ordering</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <span class="eyebrow">Trade</span>
+        <ul><li>Wholesale only</li><li>Price on enquiry</li><li>Minimums on enquiry</li><li><a href="#contact">Request trade access →</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Albatross London (PVT) Limited — concept demo. Incorporated 10 April 2025.</span>
+      <span class="concept">Concept demo by ObsidianHQ</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
