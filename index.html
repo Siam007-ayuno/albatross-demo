@@ -8,7 +8,7 @@
 <style>
   :root{
     --ink:#12100d; --ink2:#1a1712; --paper:#f6f1e7; --paper2:#fffdf7;
-    --gold:#b9975b; --gold2:#d4b978; --gold-soft:#e8dcc0; --muted:#6f6a61;
+    --gold:#b9975b; --sky:#1F6FB2; --gold2:#d4b978; --gold-soft:#e8dcc0; --muted:#6f6a61;
     --line:#ddd3c0; --dark-line:#2b2822; --serif:Georgia,"Times New Roman",Times,serif;
     --sans:Arial,Helvetica,sans-serif;
   }
@@ -32,12 +32,33 @@
   /* Header */
   header{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
-  .brand{font-family:var(--serif);font-size:24px;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
-  .brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.42em;color:var(--gold);margin-top:2px}
+  .brand{font-family:var(--serif);font-size:24px;letter-spacing:.12em;text-decoration:none;white-space:nowrap;color:var(--sky)}
+  .brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.42em;color:var(--sky);margin-top:2px}
+  header nav{display:none}
   nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end}
   nav a{text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#44403a}
   nav a:hover{color:var(--gold)}
   .nav-cta{border:1px solid var(--ink);padding:9px 14px;text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+
+  /* Hamburger menu — visible on phone AND PC */
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;background:transparent;border:1px solid var(--sky);border-radius:6px;cursor:pointer;flex:none;padding:0}
+  .burger span{display:block;width:22px;height:2px;background:var(--sky);transition:transform .25s ease,opacity .2s ease}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu-overlay{position:fixed;inset:0;background:rgba(10,9,7,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .menu-overlay.open{opacity:1;pointer-events:auto}
+  .menu-panel{position:fixed;top:0;right:0;height:100dvh;width:min(340px,86vw);background:var(--paper2);z-index:50;transform:translateX(102%);transition:transform .3s ease;box-shadow:-12px 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column;padding:22px 26px;overflow-y:auto}
+  .menu-panel.open{transform:translateX(0)}
+  .menu-panel .menu-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+  .menu-panel .menu-head b{font-family:var(--serif);font-size:19px;color:var(--sky);letter-spacing:.08em}
+  .menu-close{background:transparent;border:1px solid var(--line);width:40px;height:40px;font-size:18px;cursor:pointer;color:var(--ink);border-radius:6px;flex:none}
+  .menu-panel nav{display:flex;flex-direction:column}
+  .menu-panel nav a{display:block;padding:15px 4px;border-bottom:1px solid var(--line);font-size:15px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+  .menu-panel nav a:hover{color:var(--sky)}
+  .menu-panel .menu-foot{margin-top:auto;padding-top:20px;font-size:12px;color:var(--muted)}
+  body.menu-open{overflow:hidden}
 
   section{padding:88px 0}
   .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:36px;flex-wrap:wrap}
@@ -245,6 +266,8 @@
   }
   @media (max-width:480px){
     .wrap{padding:0 18px}
+    .brand{font-size:19px}
+    .brand small{font-size:8px}
     nav{display:none}
     .nav-cta{display:none}
     .hero-inner{min-height:88vh;padding-top:110px}
@@ -271,18 +294,29 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">ALBATROSS LONDON<small>WHOLESALE &nbsp;·&nbsp; LONDON</small></a>
-    <nav aria-label="Main navigation">
-      <a href="#company">Company</a>
-      <a href="#licence">Licence</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="#collection">Collection</a>
-      <a href="shop.html">Shop</a>
-      <a href="#trade">Trade</a>
-    </nav>
-    <a class="nav-cta" href="#trade">Request trade access</a>
+    <div class="nav-right">
+      <a class="nav-cta" href="#trade">Request trade access</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
+<div class="menu-overlay" id="menu-overlay"></div>
+<aside class="menu-panel" id="site-menu" aria-label="Site menu">
+  <div class="menu-head"><b>ALBATROSS LONDON</b><button class="menu-close" type="button" aria-label="Close menu">✕</button></div>
+  <nav>
+    <a href="#top">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="#categories">Categories</a>
+    <a href="#collection">Collection</a>
+    <a href="#company">Company Profile</a>
+    <a href="#licence">Licence & Registration</a>
+    <a href="#about">About</a>
+    <a href="#trade">Trade</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="menu-foot">Albatross London (PVT) Limited · Companies House No. 16380529 · 93 Grangewood Street, London E6 1HB</div>
+</aside>
+
 
 <main id="top">
 
@@ -582,6 +616,10 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function(){var b=document.querySelector('.burger'),p=document.getElementById('site-menu'),o=document.getElementById('menu-overlay'),c=document.querySelector('.menu-close');function openMenu(){p.classList.add('open');o.classList.add('open');document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Close menu');}function closeMenu(){p.classList.remove('open');o.classList.remove('open');document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');}b.addEventListener('click',function(){p.classList.contains('open')?closeMenu():openMenu();});c.addEventListener('click',closeMenu);o.addEventListener('click',closeMenu);p.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',closeMenu);});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});})();
+</script>
 
 </body>
 </html>
