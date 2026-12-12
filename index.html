@@ -287,6 +287,34 @@
     .about-photo img{height:320px}
     .trade-photo img{height:300px}
   }
+
+  /* SHOP — in-page full product list */
+.shop-hero{padding:0 0 36px}
+  .shop-hero h2{font-size:clamp(44px,5.4vw,76px);margin:14px 0 16px}
+  .shop-hero p{color:#4c473e;max-width:640px}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 8px}
+  .filter-btn{border:1px solid var(--line);background:#fff;padding:11px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer;color:#44403a}
+  .filter-btn:hover{border-color:var(--gold)}
+  .filter-btn.active{background:var(--ink);border-color:var(--ink);color:#f6f0e3}
+  .filter-count{color:var(--gold);font-weight:700}
+  .filter-btn.active .filter-count{color:var(--gold2)}
+  .shop-count{font-size:13px;color:var(--muted);margin:0 0 22px}
+  .shop-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .shop-grid .product{grid-column:span 2}
+  .shop-cta{background:var(--ink);color:#f6f0e3}
+  .shop-cta h2{color:#f6f0e3;font-size:clamp(32px,4vw,50px);margin:12px 0 14px}
+  .shop-cta p{color:#c9bfa8;max-width:560px}
+  @media (max-width:900px){
+    .shop-grid{grid-template-columns:repeat(2,1fr)}
+    .shop-grid .product{grid-column:span 1}
+  }
+  @media (max-width:480px){
+    .shop-grid{grid-template-columns:1fr}
+    .shop-grid .product{grid-column:span 1}
+    .filters{gap:8px}
+    .filter-btn{padding:10px 13px;font-size:11px}
+  }
+  section{scroll-margin-top:72px}
 </style>
 </head>
 <body>
@@ -305,7 +333,7 @@
   <div class="menu-head"><b>ALBATROSS LONDON</b><button class="menu-close" type="button" aria-label="Close menu">✕</button></div>
   <nav>
     <a href="#top">Home</a>
-    <a href="shop.html">Shop</a>
+    <a href="#shop">Shop</a>
     <a href="#categories">Categories</a>
     <a href="#collection">Collection</a>
     <a href="#company">Company Profile</a>
@@ -329,7 +357,7 @@
       <p class="lede">Considered fashion, supplied at trade scale. A London wholesale house for retailers who want clean lines, honest quality and collections that sell through.</p>
       <p class="small">This page is a concept demo. Product names and images shown here are samples for illustration only — the real range is confirmed on trade enquiry.</p>
       <div class="hero-actions">
-        <a class="btn gold" href="shop.html">Shop the full range</a>
+        <a class="btn gold" href="#shop">Shop the full range</a>
         <a class="btn ghost" href="#collection">View the collection</a>
         <a class="btn ghost" href="#contact">Trade enquiries</a>
       </div>
@@ -468,38 +496,38 @@
     <div class="wrap">
       <div class="section-head">
         <div><span class="num">06 — CATEGORIES</span><h2>Six departments.<br>One edited eye.</h2></div>
-        <p>From everyday essentials to statement pieces — each department is curated for retail, not piled up for volume. <a href="shop.html" style="font-weight:700">Shop the full product list →</a></p>
+        <p>From everyday essentials to statement pieces — each department is curated for retail, not piled up for volume. <a href="#shop" style="font-weight:700">Shop the full product list →</a></p>
       </div>
 
       <div class="cat-feature">
         <div class="cat-img"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Men's fashion — rust bomber jacket on a hanger" loading="lazy"></div>
-        <div class="cat-copy"><span class="tag">01 · Core — Men</span><h3>Men</h3><p>Tailored staples, smart-casual and everyday layers — built to repeat.</p><a class="go" href="shop.html#men">Explore Men →</a></div>
+        <div class="cat-copy"><span class="tag">01 · Core — Men</span><h3>Men</h3><p>Tailored staples, smart-casual and everyday layers — built to repeat.</p><a class="go" href="#shop-men">Explore Men →</a></div>
       </div>
 
       <div class="cat-band">
         <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&amp;w=1800&amp;auto=format&amp;fit=crop" alt="Women's fashion — model in a red sweatshirt and black jacket" loading="lazy">
-        <div class="band-copy"><span class="tag">02 · Core — Women</span><h3>Women</h3><p>Clean silhouettes and considered colour, season after season.</p><a class="go" href="shop.html#women">Explore Women →</a></div>
+        <div class="band-copy"><span class="tag">02 · Core — Women</span><h3>Women</h3><p>Clean silhouettes and considered colour, season after season.</p><a class="go" href="#shop-women">Explore Women →</a></div>
       </div>
 
       <div class="cat-split">
         <div class="cat-half">
           <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Children's fashion — child in a red polo shirt" loading="lazy">
-          <div class="half-copy"><span class="tag">03 · Young — Child</span><h3>Child</h3><p>Play-ready, wash-friendly styles for younger customers.</p><a class="go" href="shop.html#child">Explore Child →</a></div>
+          <div class="half-copy"><span class="tag">03 · Young — Child</span><h3>Child</h3><p>Play-ready, wash-friendly styles for younger customers.</p><a class="go" href="#shop-child">Explore Child →</a></div>
         </div>
         <div class="cat-half">
           <img src="https://images.unsplash.com/photo-1548768041-2fceab4c0b85?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Folded everyday essentials — plain V-neck tops" loading="lazy">
-          <div class="half-copy"><span class="tag">04 · Essentials — Innerwear</span><h3>Innerwear</h3><p>Comfort-first basics, in the sizes and packs retailers actually need.</p><a class="go" href="shop.html#innerwear">Explore Innerwear →</a></div>
+          <div class="half-copy"><span class="tag">04 · Essentials — Innerwear</span><h3>Innerwear</h3><p>Comfort-first basics, in the sizes and packs retailers actually need.</p><a class="go" href="#shop-innerwear">Explore Innerwear →</a></div>
         </div>
       </div>
 
       <div class="cat-split" style="margin-top:16px">
         <div class="cat-half">
           <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Footwear — brown leather lace-up boots" loading="lazy">
-          <div class="half-copy"><span class="tag">05 · Footwear — Shoes</span><h3>Shoes</h3><p>Everyday, smart and seasonal footwear across the range.</p><a class="go" href="shop.html#shoes">Explore Shoes →</a></div>
+          <div class="half-copy"><span class="tag">05 · Footwear — Shoes</span><h3>Shoes</h3><p>Everyday, smart and seasonal footwear across the range.</p><a class="go" href="#shop-shoes">Explore Shoes →</a></div>
         </div>
         <div class="cat-half">
           <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Bags — handbag" loading="lazy">
-          <div class="half-copy"><span class="tag">06 · Accessories — Bags</span><h3>Bags</h3><p>Practical, structured bags that finish an outfit — and a rail.</p><a class="go" href="shop.html#bags">Explore Bags →</a></div>
+          <div class="half-copy"><span class="tag">06 · Accessories — Bags</span><h3>Bags</h3><p>Practical, structured bags that finish an outfit — and a rail.</p><a class="go" href="#shop-bags">Explore Bags →</a></div>
         </div>
       </div>
     </div>
@@ -526,7 +554,66 @@
         <article class="product wide"><div class="ph"><small>Bags</small><img src="https://images.unsplash.com/photo-1624687943971-e86af76d57de?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Sample structured tote — brown leather tote bag" loading="lazy"></div><div class="product-body"><span class="cat-label">Bags</span><h3>Sample Structured Tote</h3><p>Sample style — structured carry, everyday use.</p><span class="price">Price on enquiry</span></div></article>
       </div>
       <p class="product-note">All products above are samples for illustration only. No prices, ratings or reviews are shown — trade pricing is quoted on enquiry, by quantity and range.</p>
-      <p style="margin-top:22px"><a class="btn" href="shop.html">View the full shop — 24 sample products →</a></p>
+      <p style="margin-top:22px"><a class="btn" href="#shop">View the full shop — 24 sample products →</a></p>
+    </div>
+  </section>
+
+
+  <!-- 8b. SHOP — FULL PRODUCT LIST (in-page, single URL) -->
+  <section class="products" id="shop">
+    <div class="wrap">
+      <div class="shop-hero">
+        <span class="num">SHOP &mdash; FULL PRODUCT LIST</span>
+        <h2>The shop.<br><em>Every line, in one place.</em></h2>
+        <p>The full trade range &mdash; six departments, from everyday essentials to statement pieces. Filter by department, then enquire on the lines you want. Trade pricing is quoted on enquiry, by quantity and range.</p>
+        <p style="margin-top:14px"><span class="sample-note">SAMPLE products &mdash; for illustration only</span></p>
+<div class="filters" role="group" aria-label="Filter products by department">
+<button type="button" class="filter-btn active" data-filter="all">All <span class="filter-count">(24)</span></button>
+<button type="button" class="filter-btn" data-filter="men">Men <span class="filter-count">(4)</span></button>
+<button type="button" class="filter-btn" data-filter="women">Women <span class="filter-count">(4)</span></button>
+<button type="button" class="filter-btn" data-filter="child">Child <span class="filter-count">(4)</span></button>
+<button type="button" class="filter-btn" data-filter="innerwear">Innerwear <span class="filter-count">(4)</span></button>
+<button type="button" class="filter-btn" data-filter="shoes">Shoes <span class="filter-count">(4)</span></button>
+<button type="button" class="filter-btn" data-filter="bags">Bags <span class="filter-count">(4)</span></button>
+      </div>
+      <p class="shop-count" id="shop-count">Showing all 24 sample products</p>
+      </div>
+<div class="shop-grid" id="shop-grid">
+<article class="product" data-cat="men"><div class="ph"><small>Men</small><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1000&auto=format&fit=crop" alt="Sample tailored overcoat" loading="lazy"></div><div class="product-body"><span class="cat-label">Men</span><h3>Sample Tailored Overcoat</h3><p>Sample style — longline, clean lapel, everyday weight.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="men"><div class="ph"><small>Men</small><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?q=80&w=1000&auto=format&fit=crop" alt="Sample Oxford shirt" loading="lazy"></div><div class="product-body"><span class="cat-label">Men</span><h3>Sample Oxford Shirt</h3><p>Sample style — classic collar, retail-ready fit.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="men"><div class="ph"><small>Men</small><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1000&auto=format&fit=crop" alt="Sample bomber jacket" loading="lazy"></div><div class="product-body"><span class="cat-label">Men</span><h3>Sample Bomber Jacket</h3><p>Sample style — everyday layer, clean lines, repeat core line.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="men"><div class="ph"><small>Men</small><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=1000&auto=format&fit=crop" alt="Sample casual tee" loading="lazy"></div><div class="product-body"><span class="cat-label">Men</span><h3>Sample Casual Tee</h3><p>Sample style — soft everyday tee, core colour range.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="women"><div class="ph"><small>Women</small><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1000&auto=format&fit=crop" alt="Sample wrap dress" loading="lazy"></div><div class="product-body"><span class="cat-label">Women</span><h3>Sample Wrap Dress</h3><p>Sample style — fluid drape, season-neutral colour.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="women"><div class="ph"><small>Women</small><img src="https://images.unsplash.com/photo-1533659828870-95ee305cee3e?q=80&w=1000&auto=format&fit=crop" alt="Sample pleated skirt" loading="lazy"></div><div class="product-body"><span class="cat-label">Women</span><h3>Sample Pleated Skirt</h3><p>Sample style — midi length, easy to style and restock.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="women"><div class="ph"><small>Women</small><img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?q=80&w=1000&auto=format&fit=crop" alt="Sample summer dress" loading="lazy"></div><div class="product-body"><span class="cat-label">Women</span><h3>Sample Summer Dress</h3><p>Sample style — light, easy fit for the warmer season.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="women"><div class="ph"><small>Women</small><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1000&auto=format&fit=crop" alt="Sample knit dress" loading="lazy"></div><div class="product-body"><span class="cat-label">Women</span><h3>Sample Knit Dress</h3><p>Sample style — soft knit, clean silhouette.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="child"><div class="ph"><small>Child</small><img src="https://images.unsplash.com/photo-1719421992052-e7d4394fa7fd?q=80&w=1000&auto=format&fit=crop" alt="Sample children’s hoodie" loading="lazy"></div><div class="product-body"><span class="cat-label">Child</span><h3>Sample Children’s Hoodie</h3><p>Sample style — soft, durable, made for everyday wear.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="child"><div class="ph"><small>Child</small><img src="https://images.unsplash.com/photo-1606841466616-795c2c8dec72?q=80&w=1000&auto=format&fit=crop" alt="Sample children’s denim set" loading="lazy"></div><div class="product-body"><span class="cat-label">Child</span><h3>Sample Children’s Denim Set</h3><p>Sample style — two-piece set, practical and playful.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="child"><div class="ph"><small>Child</small><img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?q=80&w=1000&auto=format&fit=crop" alt="Sample children’s polo shirt" loading="lazy"></div><div class="product-body"><span class="cat-label">Child</span><h3>Sample Children’s Polo</h3><p>Sample style — smart-casual polo for younger customers.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="child"><div class="ph"><small>Child</small><img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=1000&auto=format&fit=crop" alt="Sample children’s play set" loading="lazy"></div><div class="product-body"><span class="cat-label">Child</span><h3>Sample Children’s Play Set</h3><p>Sample style — colourful everyday set, wash-friendly.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="innerwear"><div class="ph"><small>Innerwear</small><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1000&auto=format&fit=crop" alt="Sample innerwear pack" loading="lazy"></div><div class="product-body"><span class="cat-label">Innerwear</span><h3>Sample Innerwear Pack</h3><p>Sample style — everyday essentials, multi-pack.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="innerwear"><div class="ph"><small>Innerwear</small><img src="https://images.unsplash.com/photo-1548768041-2fceab4c0b85?q=80&w=1000&auto=format&fit=crop" alt="Sample everyday V-neck set" loading="lazy"></div><div class="product-body"><span class="cat-label">Innerwear</span><h3>Sample Everyday V-Neck Set</h3><p>Sample style — comfort-first basics, retail packs.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="innerwear"><div class="ph"><small>Innerwear</small><img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=1000&auto=format&fit=crop" alt="Sample crew tee" loading="lazy"></div><div class="product-body"><span class="cat-label">Innerwear</span><h3>Sample Crew Tee</h3><p>Sample style — plain crew tee, core colours.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="innerwear"><div class="ph"><small>Innerwear</small><img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1000&auto=format&fit=crop" alt="Sample essential tee" loading="lazy"></div><div class="product-body"><span class="cat-label">Innerwear</span><h3>Sample Essential Tee</h3><p>Sample style — everyday essential, soft everyday weight.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="shoes"><div class="ph"><small>Shoes</small><img src="https://images.unsplash.com/photo-1625860191460-10a66c7384fb?q=80&w=1000&auto=format&fit=crop" alt="Sample leather trainer" loading="lazy"></div><div class="product-body"><span class="cat-label">Shoes</span><h3>Sample Leather Trainer</h3><p>Sample style — clean profile, everyday comfort.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="shoes"><div class="ph"><small>Shoes</small><img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?q=80&w=1000&auto=format&fit=crop" alt="Sample ankle boot" loading="lazy"></div><div class="product-body"><span class="cat-label">Shoes</span><h3>Sample Ankle Boot</h3><p>Sample style — seasonal staple, smart-casual.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="shoes"><div class="ph"><small>Shoes</small><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=1000&auto=format&fit=crop" alt="Sample everyday sneaker" loading="lazy"></div><div class="product-body"><span class="cat-label">Shoes</span><h3>Sample Everyday Sneaker</h3><p>Sample style — easy everyday sneaker, neutral colours.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="shoes"><div class="ph"><small>Shoes</small><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=1000&auto=format&fit=crop" alt="Sample heeled court shoe" loading="lazy"></div><div class="product-body"><span class="cat-label">Shoes</span><h3>Sample Heeled Court Shoe</h3><p>Sample style — smart court shoe for the range.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="bags"><div class="ph"><small>Bags</small><img src="https://images.unsplash.com/photo-1624687943971-e86af76d57de?q=80&w=1000&auto=format&fit=crop" alt="Sample structured tote" loading="lazy"></div><div class="product-body"><span class="cat-label">Bags</span><h3>Sample Structured Tote</h3><p>Sample style — structured carry, everyday use.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="bags"><div class="ph"><small>Bags</small><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=1000&auto=format&fit=crop" alt="Sample leather handbag" loading="lazy"></div><div class="product-body"><span class="cat-label">Bags</span><h3>Sample Leather Handbag</h3><p>Sample style — classic handbag, clean hardware.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="bags"><div class="ph"><small>Bags</small><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=1000&auto=format&fit=crop" alt="Sample everyday backpack" loading="lazy"></div><div class="product-body"><span class="cat-label">Bags</span><h3>Sample Everyday Backpack</h3><p>Sample style — practical backpack, everyday carry.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+<article class="product" data-cat="bags"><div class="ph"><small>Bags</small><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=1000&auto=format&fit=crop" alt="Sample shoulder bag" loading="lazy"></div><div class="product-body"><span class="cat-label">Bags</span><h3>Sample Shoulder Bag</h3><p>Sample style — compact shoulder bag, everyday use.</p><span class="price">Price on enquiry</span> <a class="go" href="#contact" style="margin-top:10px">Enquire →</a></div></article>
+      </div>
+      <p class="product-note">All products above are samples for illustration only. No prices, ratings or reviews are shown — trade pricing is quoted on enquiry, by quantity and range. The live range, sizes and availability are confirmed on trade enquiry.</p>
+    </div>
+  </section>
+
+  <section class="shop-cta">
+    <div class="wrap">
+      <span class="num" style="color:var(--gold2)">TRADE ORDERING</span>
+      <h2>Seen a line you like?</h2>
+      <p>Wholesale only &mdash; no public checkout. Request trade access and we will confirm the range, quantities and trade terms for your shop.</p>
+      <p style="margin-top:22px"><a class="btn gold" href="#contact">Request trade access</a>&nbsp;&nbsp;<a class="btn ghost" href="#top" style="color:#f6f0e3;border-color:#f6f0e3">Back to top</a></p>
     </div>
   </section>
 
@@ -603,7 +690,7 @@
       </div>
       <div>
         <span class="eyebrow">Explore</span>
-        <ul><li><a href="#company">Company profile</a></li><li><a href="#licence">Licence &amp; registration</a></li><li><a href="#collection">Collection</a></li><li><a href="shop.html">Shop — full product list</a></li><li><a href="#trade">Trade ordering</a></li><li><a href="#contact">Contact</a></li></ul>
+        <ul><li><a href="#company">Company profile</a></li><li><a href="#licence">Licence &amp; registration</a></li><li><a href="#collection">Collection</a></li><li><a href="#shop">Shop — full product list</a></li><li><a href="#trade">Trade ordering</a></li><li><a href="#contact">Contact</a></li></ul>
       </div>
       <div>
         <span class="eyebrow">Trade</span>
@@ -616,6 +703,49 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#shop-grid .product'));
+  var count = document.getElementById('shop-count');
+  var labels = {all: 'all 24 sample products', men: 'Men', women: 'Women', child: 'Child', innerwear: 'Innerwear', shoes: 'Shoes', bags: 'Bags'};
+  function apply(filter) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var show = filter === 'all' || card.getAttribute('data-cat') === filter;
+      card.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === filter); });
+    count.textContent = filter === 'all'
+      ? 'Showing all 24 sample products'
+      : 'Showing ' + shown + ' sample products — ' + labels[filter];
+    if (history.replaceState) history.replaceState(null, '', filter === 'all' ? '#shop' : '#shop-' + filter);
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-filter')); });
+  });
+  function hashFilter() {
+    var h = (location.hash || '').replace('#', '');
+    if (h.indexOf('shop-') === 0) {
+      var f = h.slice(5);
+      if (['men', 'women', 'child', 'innerwear', 'shoes', 'bags'].indexOf(f) > -1) return f;
+    }
+    return null;
+  }
+  document.querySelectorAll('a[href^="#shop-"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var f = a.getAttribute('href').slice(6);
+      apply(f);
+      document.getElementById('shop').scrollIntoView({behavior: 'smooth'});
+    });
+  });
+  var initial = hashFilter();
+  if (initial) apply(initial);
+})();
+</script>
 
 <script>
 (function(){var b=document.querySelector('.burger'),p=document.getElementById('site-menu'),o=document.getElementById('menu-overlay'),c=document.querySelector('.menu-close');function openMenu(){p.classList.add('open');o.classList.add('open');document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Close menu');}function closeMenu(){p.classList.remove('open');o.classList.remove('open');document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');}b.addEventListener('click',function(){p.classList.contains('open')?closeMenu():openMenu();});c.addEventListener('click',closeMenu);o.addEventListener('click',closeMenu);p.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',closeMenu);});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});})();
